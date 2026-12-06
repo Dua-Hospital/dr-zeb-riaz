@@ -6,7 +6,7 @@ const text = (href: string) => new URL(href).searchParams.get('text') ?? '';
 
 test('english message', () => {
   const href = bookingHref('en');
-  assert.ok(href.startsWith('https://wa.me/923358028888?text='));
+  assert.ok(href.startsWith('https://wa.me/923147122944?text='));
   assert.equal(
     text(href),
     'Assalam o Alaikum. I would like to book an appointment with Dr. Zeb Riaz at Dua Hospital.\nName:\nProblem:',
@@ -34,4 +34,14 @@ test('directions', () => {
     directionsHref('Dua Hospital Multan'),
     'https://www.google.com/maps/search/?api=1&query=Dua%20Hospital%20Multan',
   );
+});
+
+test('bookings go to WhatsApp 0314 7122944 only (client update 2026-12-06)', () => {
+  for (const l of ['en', 'ur'] as const) {
+    for (const href of [bookingHref(l), bookingHref(l, 'breast-check')]) {
+      const u = new URL(href);
+      assert.equal(u.origin + u.pathname, 'https://wa.me/923147122944');
+      assert.ok(!href.includes('3358028888'), 'old number must be gone');
+    }
+  }
 });

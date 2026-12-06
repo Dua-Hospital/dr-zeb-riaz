@@ -60,7 +60,7 @@ The flyers show older timings (6–10, 7–9:30, 7–10 PM). The user's timings 
 
 | Field | Value |
 |---|---|
-| Appointments / WhatsApp | 0335 8028888 → `WHATSAPP_NUMBER = '923358028888'` |
+| Appointments / WhatsApp | 0314 7122944 → `WHATSAPP_NUMBER = '923147122944'`. Bookings are WhatsApp only on this number (client update 2026-12-06; replaced 0335 8028888). |
 | **To confirm** | Is this number on WhatsApp, and is it hers or the hospital front desk? |
 
 ## Photos (`docs/client-assets/photos/`)

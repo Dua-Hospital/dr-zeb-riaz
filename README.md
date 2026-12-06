@@ -15,7 +15,7 @@ Built from the Dr. Hasan Aziz site (same stack and rules), restyled with the Zeb
 | Output | fully static — `output: 'export'`, `trailingSlash: true`; `next build` writes plain HTML/CSS/JS to `out/` |
 | Dependencies | none beyond Next/React |
 | Pages | `/` English (LTR, Figtree) · `/ur/` Urdu (RTL, Gulzar) |
-| Booking | WhatsApp only, through `bookingHref()` in `lib/links.ts` (`923358028888`) |
+| Booking | WhatsApp only, on 0314 7122944, through `bookingHref()` in `lib/links.ts` (`923147122944`) |
 | Content | every string and data record in `lib/content.ts`, typed and mirrored for both locales |
 
 ## Develop
@@ -81,7 +81,7 @@ Design sources: Figma "Dr Zeb Riaz — Branding" (`asnsGHyc0oMusfqvKTnzGt`), `do
 
 ## Before launch
 
-1. Confirm 0335 8028888 is on WhatsApp, and whose number it is.
+1. ~~Confirm the booking number~~ Done 2026-12-06: bookings are WhatsApp only on 0314 7122944.
 2. Confirm Dua Hospital's current address and get a Google Maps link.
 3. Confirm the winter/summer switch dates (`WINTER_MONTHS`).
 4. Native-speaker review of every Urdu string in `docs/urdu-review.md`.
