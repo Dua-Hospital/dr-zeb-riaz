@@ -63,11 +63,11 @@ export const CLINICS: readonly Clinic[] = [
     },
     winterMonths: WINTER_MONTHS,
     address: {
-      en: 'First Floor, Bank Plaza, Sher Shah Road, Garden Town, Multan',
-      ur: 'فرسٹ فلور، بینک پلازہ، شیر شاہ روڈ، گارڈن ٹاؤن، ملتان',
+      en: 'Pearl Plaza, Sher Shah Road, Garden Town, Multan',
+      ur: 'پرل پلازہ، شیر شاہ روڈ، گارڈن ٹاؤن، ملتان',
     },
-    landmark: { en: 'Near Shell petrol pump, opposite Taunsa Street', ur: 'نزد شیل پٹرول پمپ، بالمقابل تونسہ سٹریٹ' },
-    mapsQuery: 'Dua Hospital Bank Plaza Sher Shah Road Garden Town Multan',
+    landmark: { en: 'Near Shell Pump, opposite Taunsa Street', ur: 'نزد شیل پمپ، بالمقابل تونسہ سٹریٹ' },
+    mapsQuery: 'Dua Hospital Pearl Plaza Sher Shah Road Garden Town Multan',
     hoursText: { winter: '5:00 PM – 9:00 PM', summer: '6:00 PM – 10:00 PM' },
     daysText: { en: 'Monday to Saturday · Sunday off', ur: 'پیر تا ہفتہ · اتوار کو بند' },
   },
@@ -248,7 +248,7 @@ const en: SiteContent = {
   meta: {
     title: 'Dr. Zeb Riaz — Gynaecologist & Obstetrician in Multan | Dua Hospital',
     description:
-      'Dr. Zeb Riaz (MBBS, FCPS Obs & Gynae, MRCOG UK), consultant gynaecologist and obstetrician at Dua Hospital, Multan. Infertility, IUI and IVF, pregnancy care, normal delivery and C-section, period problems. Monday to Saturday. Book on WhatsApp.',
+      'Dr. Zeb Riaz (MBBS, FCPS Obs & Gynae, MRCOG UK), consultant gynaecologist and obstetrician at Dua Hospital, Multan. Infertility, IUI and IVF, pregnancy care, normal delivery and C-section, period problems. Monday to Saturday, and online consultations. Book on WhatsApp.',
     keywords: [
       'Dr Zeb Riaz',
       'gynaecologist in Multan',
@@ -320,7 +320,7 @@ const en: SiteContent = {
   info: [
     { title: 'Mon – Sat', sub: 'Closed Sunday', target: '#clinic' },
     { title: 'Evenings', sub: 'Winter 5 – 9 PM · Summer 6 – 10 PM', target: '#clinic' },
-    { title: 'Female doctor', sub: 'Private consultations', target: '#about' },
+    { title: 'Female doctor', sub: 'Private, in person or online', target: '#about' },
     { title: 'Book in 1 message', sub: 'WhatsApp. No forms.', target: 'whatsapp' },
   ],
   about: {
@@ -383,7 +383,7 @@ const en: SiteContent = {
   book: {
     overline: 'How to book',
     heading: "One message. That's all it takes.",
-    lead: 'No forms, no app. Message on WhatsApp and the clinic replies with your time.',
+    lead: 'No forms, no app. Message on WhatsApp and the clinic replies with your time. Online consultations are available too.',
     steps: [
       { title: 'Tap "Book on WhatsApp"', body: 'The message is already written for you.' },
       { title: 'Add your name and problem', body: 'A voice note in Urdu is fine too.' },
@@ -410,6 +410,7 @@ const en: SiteContent = {
       { q: 'How do I book?', a: 'Send a WhatsApp message with your name and problem. The clinic replies with your time.' },
       { q: 'What are the timings in winter and summer?', a: 'Monday to Saturday at Dua Hospital, closed Sunday. Winter: 5:00 – 9:00 PM. Summer: 6:00 – 10:00 PM.' },
       { q: 'Can my husband come too?', a: 'Yes. For infertility both partners are seen, and Dr. Zeb also treats male infertility.' },
+      { q: 'Can I consult Dr. Zeb online?', a: 'Yes. Dr. Zeb also gives online consultations. Send a WhatsApp message and the clinic will arrange a time.' },
       { q: 'Is the consultation private?', a: 'Yes. Every consultation is one-to-one with a female doctor. You can bring a family member if you wish.' },
       { q: 'Are IUI and IVF done at Dua Hospital?', a: 'To confirm with the clinic. Ask in your WhatsApp message.' },
       { q: 'What should I bring?', a: 'Old prescriptions, ultrasound and test reports, and the medicines you take now.' },
@@ -448,7 +449,7 @@ const ur: SiteContent = {
   meta: {
     title: 'ڈاکٹر زیب ریاض — گائناکالوجسٹ اور ماہرِ زچگی، ملتان | دعا ہسپتال',
     description:
-      'ڈاکٹر زیب ریاض (MBBS، FCPS گائنی، MRCOG برطانیہ)، کنسلٹنٹ گائناکالوجسٹ، دعا ہسپتال ملتان۔ بانجھ پن، IUI اور IVF، حمل کی دیکھ بھال، نارمل ڈیلیوری اور سی سیکشن، ماہواری کے مسائل۔ پیر تا ہفتہ۔ اپوائنٹمنٹ واٹس ایپ پر۔',
+      'ڈاکٹر زیب ریاض (MBBS، FCPS گائنی، MRCOG برطانیہ)، کنسلٹنٹ گائناکالوجسٹ، دعا ہسپتال ملتان۔ بانجھ پن، IUI اور IVF، حمل کی دیکھ بھال، نارمل ڈیلیوری اور سی سیکشن، ماہواری کے مسائل۔ پیر تا ہفتہ، اور آن لائن مشورہ بھی۔ اپوائنٹمنٹ واٹس ایپ پر۔',
     keywords: [
       'ڈاکٹر زیب ریاض',
       'لیڈی ڈاکٹر ملتان',
@@ -521,7 +522,7 @@ const ur: SiteContent = {
   info: [
     { title: 'پیر تا ہفتہ', sub: 'اتوار کو بند', target: '#clinic' },
     { title: 'شام کے اوقات', sub: 'سردیوں میں 5 سے 9 · گرمیوں میں 6 سے 10', target: '#clinic' },
-    { title: 'لیڈی ڈاکٹر', sub: 'علیحدہ اور پرائیویٹ معائنہ', target: '#about' },
+    { title: 'لیڈی ڈاکٹر', sub: 'پرائیویٹ، کلینک میں یا آن لائن', target: '#about' },
     { title: 'ایک پیغام سے اپوائنٹمنٹ', sub: 'واٹس ایپ۔ کوئی فارم نہیں۔', target: 'whatsapp' },
   ],
   about: {
@@ -584,7 +585,7 @@ const ur: SiteContent = {
   book: {
     overline: 'اپوائنٹمنٹ کیسے لیں',
     heading: 'بس ایک پیغام۔ اتنا ہی کافی ہے۔',
-    lead: 'نہ کوئی فارم، نہ کوئی ایپ۔ واٹس ایپ پر پیغام بھیجیں، کلینک آپ کو وقت بتا دے گا۔',
+    lead: 'نہ کوئی فارم، نہ کوئی ایپ۔ واٹس ایپ پر پیغام بھیجیں، کلینک آپ کو وقت بتا دے گا۔ آن لائن مشورہ بھی دستیاب ہے۔',
     steps: [
       { title: '"واٹس ایپ پر اپوائنٹمنٹ لیں" دبائیں', body: 'پیغام پہلے سے لکھا ہوا ہے۔' },
       { title: 'اپنا نام اور مسئلہ لکھیں', body: 'اردو میں وائس نوٹ بھی بھیج سکتی ہیں۔' },
@@ -611,6 +612,7 @@ const ur: SiteContent = {
       { q: 'اپوائنٹمنٹ کیسے لوں؟', a: 'واٹس ایپ پر اپنا نام اور مسئلہ بھیجیں۔ کلینک جواب میں آپ کا وقت بتا دے گا۔' },
       { q: 'سردیوں اور گرمیوں میں اوقات کیا ہیں؟', a: 'دعا ہسپتال میں پیر تا ہفتہ، اتوار کو بند۔ سردیوں میں: شام 5 سے رات 9 بجے۔ گرمیوں میں: شام 6 سے رات 10 بجے۔' },
       { q: 'کیا شوہر بھی ساتھ آ سکتے ہیں؟', a: 'جی ہاں۔ بانجھ پن میں میاں بیوی دونوں کا معائنہ ہوتا ہے، اور ڈاکٹر زیب مردانہ بانجھ پن کا علاج بھی کرتی ہیں۔' },
+      { q: 'کیا ڈاکٹر زیب سے آن لائن مشورہ ہو سکتا ہے؟', a: 'جی ہاں۔ ڈاکٹر زیب آن لائن مشورہ بھی دیتی ہیں۔ واٹس ایپ پر پیغام بھیجیں، کلینک وقت طے کر دے گا۔' },
       { q: 'کیا معائنہ پرائیویٹ ہوتا ہے؟', a: 'جی ہاں۔ ہر معائنہ لیڈی ڈاکٹر کے ساتھ علیحدہ ہوتا ہے۔ آپ چاہیں تو گھر کے کسی فرد کو ساتھ لا سکتی ہیں۔' },
       { q: 'کیا IUI اور IVF دعا ہسپتال میں ہوتے ہیں؟', a: 'اس کی تصدیق ابھی باقی ہے۔ اپنے واٹس ایپ پیغام میں پوچھ لیں۔' },
       { q: 'ساتھ کیا لائیں؟', a: 'پرانے نسخے، الٹراساؤنڈ اور ٹیسٹ رپورٹیں، اور وہ دوائیں جو آپ ابھی لے رہی ہیں۔' },

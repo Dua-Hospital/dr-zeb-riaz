@@ -57,8 +57,11 @@ test('one clinic with seasonal hours', () => {
   assert.deepEqual(dua.seasons, { winter: { openMin: 1020, closeMin: 1260 }, summer: { openMin: 1080, closeMin: 1320 } });
   assert.deepEqual(dua.hoursText, { winter: '5:00 PM – 9:00 PM', summer: '6:00 PM – 10:00 PM' });
   assert.deepEqual([...dua.winterMonths], [11, 12, 1, 2, 3]);
-  assert.ok(dua.address.en.includes('Bank Plaza') && dua.address.en.includes('Sher Shah Road'));
-  assert.equal(dua.mapsQuery, 'Dua Hospital Bank Plaza Sher Shah Road Garden Town Multan');
+  // Client-corrected address (2026-12-14): Pearl Plaza, not Bank Plaza.
+  assert.equal(dua.address.en, 'Pearl Plaza, Sher Shah Road, Garden Town, Multan');
+  assert.equal(dua.address.ur, 'پرل پلازہ، شیر شاہ روڈ، گارڈن ٹاؤن، ملتان');
+  assert.deepEqual(dua.landmark, { en: 'Near Shell Pump, opposite Taunsa Street', ur: 'نزد شیل پمپ، بالمقابل تونسہ سٹریٹ' });
+  assert.equal(dua.mapsQuery, 'Dua Hospital Pearl Plaza Sher Shah Road Garden Town Multan');
 });
 
 test('authority copy', () => {
@@ -204,4 +207,13 @@ test('footer links to the Dua Hospital website', () => {
   for (const l of [en, ur]) assert.equal(l.footer.hospitalSite, 'duahospital.pk');
   assert.match(en.footer.hospitalSiteLabel, /Dua Hospital/);
   assert.match(ur.footer.hospitalSiteLabel, /دعا ہسپتال/);
+});
+
+test('online consultations are mentioned in both languages', () => {
+  for (const [l, word] of [[en, /online/i], [ur, /آن لائن/]] as const) {
+    assert.match(l.meta.description, word);
+    assert.match(l.book.lead, word);
+    assert.ok(l.info.some((i) => word.test(i.sub)), 'info strip');
+    assert.ok(l.faq.items.some((i) => word.test(i.q) && /WhatsApp|واٹس ایپ/.test(i.a)), 'FAQ says how to arrange one');
+  }
 });

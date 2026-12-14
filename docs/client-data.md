@@ -45,7 +45,7 @@ Website additions agreed in design (not on flyers, **to confirm** she offers the
 | Field | Value |
 |---|---|
 | Name | Dua Hospital (older flyers say "Dua Clinic") |
-| Address | First floor, Bank Plaza, near Shell petrol pump, Garden Town, opposite Taunsa Street, Sher Shah Road, Multan |
+| Address | Pearl Plaza, Sher Shah Road, near Shell Pump, opposite Taunsa Street, Garden Town, Multan (client correction 2026-12-14; replaced "First floor, Bank Plaza") |
 | Address (Urdu, flyer) | دعا کلینک، بینک پلازہ کی پہلی منزل، نزد شیل پیٹرول پمپ، گارڈن ٹاؤن بالمقابل تونسہ سٹریٹ شیر شاہ روڈ، ملتان |
 | Days | Monday – Saturday. **Closed Sunday** (ناغہ بروز اتوار) |
 | Winter timings | **5:00 PM – 9:00 PM** |
@@ -54,7 +54,7 @@ Website additions agreed in design (not on flyers, **to confirm** she offers the
 
 The flyers show older timings (6–10, 7–9:30, 7–10 PM). The user's timings above replace them.
 
-**To confirm:** is the building now "Dua Hospital" at the same Bank Plaza address, or has the hospital moved? Google Maps link or coordinates needed.
+**Confirmed 2026-12-14:** the address is Pearl Plaza (not Bank Plaza). Still useful: a Google Maps link or coordinates, so Directions opens the exact pin. The Urdu flyer line above still says بینک پلازہ and is kept only as the original source.
 
 ## Contact
 
