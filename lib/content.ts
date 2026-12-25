@@ -200,6 +200,8 @@ export interface SiteContent {
     ask: Titled & { cta: string };
   };
   pinkOctober: { overline: string; heading: string; body: string; cta: string };
+  // Dr. Zeb's leave (dates in lib/campaign.ts): the notice, and the short labels that replace live status.
+  leave: { heading: string; body: string; cta: string; status: string; detail: string }; // cta: before the number on the button
   clinics: {
     overline: string; heading: string; lead: string;
     seasonLabel: Record<SeasonId, string>;
@@ -366,6 +368,13 @@ const en: SiteContent = {
     heading: 'Early checks save lives.',
     body: 'Book a breast check with Dr. Zeb at Dua Hospital this October.',
     cta: 'Book a breast check',
+  },
+  leave: {
+    heading: 'Dr. Zeb Riaz is on leave from 24 December 2026 to 10 January 2027',
+    body: 'She is not at the clinic on these dates, but she is available for online consultations. Message on WhatsApp to confirm the timings. She will be back at the clinic on Monday, 11 January 2027.',
+    cta: 'WhatsApp',
+    status: 'Doctor on leave',
+    detail: 'online consultations available',
   },
   clinics: {
     overline: 'Clinic & timings',
@@ -568,6 +577,13 @@ const ur: SiteContent = {
     heading: 'جلد معائنہ زندگی بچاتا ہے۔',
     body: 'اس اکتوبر دعا ہسپتال میں ڈاکٹر زیب سے چھاتی کا معائنہ کروائیں۔',
     cta: 'چھاتی کے معائنے کی اپوائنٹمنٹ',
+  },
+  leave: {
+    heading: 'ڈاکٹر زیب ریاض 24 دسمبر 2026 سے 10 جنوری 2027 تک چھٹی پر ہیں',
+    body: 'ان تاریخوں میں وہ کلینک میں نہیں ہوں گی، لیکن آن لائن مشورے کے لیے دستیاب ہیں۔ وقت کی تصدیق کے لیے واٹس ایپ پر پیغام بھیجیں۔ کلینک میں پیر، 11 جنوری 2027 سے دوبارہ مریض دیکھیں گی۔',
+    cta: 'واٹس ایپ',
+    status: 'ڈاکٹر چھٹی پر ہیں',
+    detail: 'آن لائن مشورہ دستیاب ہے',
   },
   clinics: {
     overline: 'کلینک اور اوقات',

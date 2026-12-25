@@ -19,10 +19,10 @@ const DUA = {
 } as const;
 const SUN = 0, MON = 1, SAT = 6;
 
-test('karachiParts returns the Pakistan day, minutes and month', () => {
-  assert.deepEqual(karachiParts(new Date('2026-11-09T06:00:00Z')), { day: MON, minutes: 660, month: 11 });
+test('karachiParts returns the Pakistan date, day, minutes and month', () => {
+  assert.deepEqual(karachiParts(new Date('2026-11-09T06:00:00Z')), { date: '2026-11-09', day: MON, minutes: 660, month: 11 });
   // 31 Oct 19:30 UTC is already Sunday 1 Nov 00:30 in Multan.
-  assert.deepEqual(karachiParts(new Date('2026-10-31T19:30:00Z')), { day: SUN, minutes: 30, month: 11 });
+  assert.deepEqual(karachiParts(new Date('2026-10-31T19:30:00Z')), { date: '2026-11-01', day: SUN, minutes: 30, month: 11 });
 });
 
 test('activeSeason with the default months', () => {

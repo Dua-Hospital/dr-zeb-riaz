@@ -9,3 +9,10 @@ export function showPinkOctober(month: number, care: readonly { name: string; pe
   const breast = care.find((t) => t.name === 'Breast checks');
   return isPinkOctober(month) && breast !== undefined && !breast.pending;
 }
+
+// Dr. Zeb's leave. Dates are Pakistan-time YYYY-MM-DD, both days included; online consultations continue.
+export const LEAVE = { from: '2026-12-24', to: '2027-01-10' } as const;
+
+export function isOnLeave(date: string): boolean {
+  return date >= LEAVE.from && date <= LEAVE.to;
+}

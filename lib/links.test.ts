@@ -45,3 +45,9 @@ test('bookings go to WhatsApp 0314 7122944 only (client update 2026-12-06)', () 
     }
   }
 });
+
+test('online consultation booking goes to the same WhatsApp number with its own message', () => {
+  assert.ok(bookingHref('en', 'online').startsWith('https://wa.me/923147122944?text='));
+  assert.ok(text(bookingHref('en', 'online')).includes('online consultation'));
+  assert.ok(text(bookingHref('ur', 'online')).includes('آن لائن'));
+});

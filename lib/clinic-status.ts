@@ -43,18 +43,21 @@ export const TRACK_END = 1380; // 11 PM
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-// Day-of-week, minutes-since-midnight and month (1–12) in Asia/Karachi, independent of the device time zone.
-export function karachiParts(instant: Date): { day: number; minutes: number; month: number } {
+// Date (YYYY-MM-DD), day-of-week, minutes-since-midnight and month (1–12) in Asia/Karachi, independent of the device time zone.
+export function karachiParts(instant: Date): { date: string; day: number; minutes: number; month: number } {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Karachi',
     weekday: 'short',
+    year: 'numeric',
     month: 'numeric',
+    day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
   }).formatToParts(instant);
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
   return {
+    date: `${get('year')}-${get('month').padStart(2, '0')}-${get('day').padStart(2, '0')}`,
     day: WEEKDAYS.indexOf(get('weekday')),
     minutes: (Number(get('hour')) % 24) * 60 + Number(get('minute')),
     month: Number(get('month')),

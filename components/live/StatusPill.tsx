@@ -2,6 +2,7 @@
 
 import { CLINICS, getContent } from '@/lib/content';
 import { formatClock, formatDuration, heroStatus } from '@/lib/clinic-status';
+import { isOnLeave } from '@/lib/campaign';
 import type { Locale } from '@/lib/site';
 import { seasonHours } from './clinicLabel';
 import { dotClass, useKarachiNow, type LiveState } from './useKarachiNow';
@@ -17,7 +18,10 @@ export function StatusPill({ locale }: { locale: Locale }) {
   let text = c.status.neutral;
   let where: string | null = null;
 
-  if (now) {
+  if (now && isOnLeave(now.date)) {
+    text = c.leave.status;
+    where = c.leave.detail;
+  } else if (now) {
     const hours = CLINICS.map((x) => seasonHours(x, now));
     const s = heroStatus(now.day, now.minutes, hours);
     switch (s.kind) {

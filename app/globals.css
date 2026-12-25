@@ -94,6 +94,11 @@ section{padding:120px 0 0;scroll-margin-top:90px}
 
 /* ================= HERO ================= */
 .hero{padding-top:24px}
+.leave{margin-bottom:16px;padding:18px 24px;border-radius:var(--r-md);background:var(--warn-bg);border:1px solid #F3D9A8;color:var(--n700);display:flex;gap:14px;font-size:15.5px;line-height:24px}
+.leave b{display:block;font-size:17px;color:var(--warn)}
+.leave>svg{color:var(--warn);margin-top:2px}
+.leave .btn{--h:48px;margin-inline-start:auto;align-self:center;flex:none}
+@media (max-width:760px){.leave{flex-wrap:wrap;padding:18px 20px}.leave>div{flex:1}.leave .btn{width:100%}}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .h-main{grid-column:1/span 7;padding:44px 44px 38px;position:relative;overflow:hidden}
 .h-main::before{content:"";position:absolute;right:-140px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,var(--b100),transparent 70%)}
@@ -587,6 +592,8 @@ footer{margin-top:64px;background:var(--b900);color:var(--b200);padding:64px 0 3
 [dir=rtl][lang=ur] :is(.week div,.cl-time span,.cl-addr small,.h-note,.t-status){font-size:16px;line-height:1.8}
 [dir=rtl][lang=ur] :is(.pill-status,.badge,.tl .chip,.q-bar .tag,.cl-map .label){padding-block:6px;padding-inline:14px}
 [dir=rtl][lang=ur] .pill-status{line-height:1.9;row-gap:2px}
+[dir=rtl][lang=ur] .leave{font-size:15px;line-height:1.9}
+[dir=rtl][lang=ur] .leave b{font-size:17px;line-height:1.9}
 /* Gulzar's letters sit about 5px (0.33em) above the middle of their line box, so Urdu pills
    look top-heavy. Move the text down by that much and lift the dots and icons back up with
    `translate` (it stacks on the existing scaleX/scale transforms). */

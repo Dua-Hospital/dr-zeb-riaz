@@ -93,3 +93,7 @@ Shown in the footer (Dr. Zeb under the WhatsApp button, Dua Hospital under its c
 ## Domain (confirmed 2026-11-14)
 
 `drzebriaz.com` is the production domain (`SITE_URL` in `lib/site.ts`). Both `drzebriaz.com` and `www.drzebriaz.com` are added to the Vercel project `dr-zeb-riaz`. DNS is at the registrar (Hostinger parking nameservers): point `drzebriaz.com` with `A 76.76.21.21` and `www` with `CNAME cname.vercel-dns.com`.
+
+## Leave (client, 2026-12-25)
+
+Dr. Zeb is on leave from 24 December 2026 to 10 January 2027 and remains available for online consultations. Dates: `LEAVE` in `lib/campaign.ts`; copy: `leave` in `lib/content.ts`. The notice (styled as on Dr Hasan's site) and the leave status appear client-side (Pakistan time) only during those dates. For a later leave, change the dates and the dates written in the copy.

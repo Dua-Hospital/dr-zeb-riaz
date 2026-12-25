@@ -1,9 +1,10 @@
 import type { Clinic, SiteContent } from '@/lib/content';
 import { activeSeason, clinicState, formatDuration, hoursFor, type ClinicHours } from '@/lib/clinic-status';
+import { isOnLeave } from '@/lib/campaign';
 import type { Locale } from '@/lib/site';
 import type { LiveState } from './useKarachiNow';
 
-type Now = { day: number; minutes: number; month: number };
+type Now = { date: string; day: number; minutes: number; month: number };
 
 /** The clinic's hours for the season in force at `now` (spec §7.2). */
 export function seasonHours(clinic: Clinic, now: Now): ClinicHours {
@@ -17,6 +18,7 @@ export function clinicLabel(
   c: SiteContent,
   locale: Locale,
 ): { state: LiveState; text: string } {
+  if (isOnLeave(now.date)) return { state: 'off', text: c.leave.status };
   const s = clinicState(now.day, now.minutes, seasonHours(clinic, now));
   switch (s.kind) {
     case 'open':

@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import { CLINICS, getContent, type Clinic } from '@/lib/content';
 import { TRACK_END, TRACK_START, formatClock, trackPercent, nextWorkingDay } from '@/lib/clinic-status';
+import { isOnLeave } from '@/lib/campaign';
 import type { Locale } from '@/lib/site';
 import { clinicLabel, seasonHours } from './clinicLabel';
 import { dotClass, useKarachiNow } from './useKarachiNow';
@@ -15,8 +16,10 @@ import { dotClass, useKarachiNow } from './useKarachiNow';
 export function TodayCard({ locale }: { locale: Locale }) {
   const c = getContent(locale);
   const now = useKarachiNow();
-  const sunday = now !== null && !CLINICS.some((x) => x.days[now.day]);
-  const hours = now ? CLINICS.map((x) => seasonHours(x, now)) : [];
+  // On leave the card shows the leave message in place of the track, as on Sundays.
+  const away = now !== null && isOnLeave(now.date);
+  const sunday = now !== null && !away && !CLINICS.some((x) => x.days[now.day]);
+  const hours = now && !away ? CLINICS.map((x) => seasonHours(x, now)) : [];
   const nextDay = now ? c.dayNames[(nextWorkingDay(now.day, hours) + 6) % 7] : '';
   const name = (x: Clinic) => (locale === 'ur' ? x.nameUr : x.name);
   const date =
@@ -41,7 +44,7 @@ export function TodayCard({ locale }: { locale: Locale }) {
         <h3>{c.today.heading}</h3>
         <span className="d">{date}</span>
       </div>
-      <div className={sunday ? 'is-sunday' : undefined}>
+      <div className={sunday || away ? 'is-sunday' : undefined}>
         <div className="track">
           <div className="rail" />
           {hours.map((h) => (
@@ -56,7 +59,7 @@ export function TodayCard({ locale }: { locale: Locale }) {
               <span className="seg-t">{name(CLINICS.find((x) => x.id === h.id)!).split(' ')[0]}</span>
             </div>
           ))}
-          {now && now.minutes >= TRACK_START && now.minutes <= TRACK_END && (
+          {now && !away && now.minutes >= TRACK_START && now.minutes <= TRACK_END && (
             <div
               className="now"
               style={{ left: `${trackPercent(now.minutes)}%` }}
@@ -75,7 +78,7 @@ export function TodayCard({ locale }: { locale: Locale }) {
         <div className="t-foot">
           {CLINICS.map((x) => {
             const live = now ? clinicLabel(x, now, c, locale) : null;
-            const h = now ? seasonHours(x, now) : null;
+            const h = now && !away ? seasonHours(x, now) : null;
             return (
               <div className="t-row" key={x.id}>
                 <span className={dotClass(live ? live.state : 'off')} />
@@ -88,7 +91,7 @@ export function TodayCard({ locale }: { locale: Locale }) {
             );
           })}
         </div>
-        <div className="sunday">{c.status.noClinicNote(nextDay)}</div>
+        <div className="sunday">{away ? `${c.leave.status} · ${c.leave.detail}` : c.status.noClinicNote(nextDay)}</div>
       </div>
     </div>
   );
